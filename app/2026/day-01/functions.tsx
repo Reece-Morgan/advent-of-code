@@ -7,7 +7,7 @@ export const calculateTopThreeOccurences = (input: string): number => {
     // Initialize entry if needed.
     if (!accumulator.has(value)) accumulator.set(value, 0);
 
-    accumulator.set(value, accumulator.get(value) + 1);
+    accumulator.set(value, (accumulator.get(value) ?? 0) + 1);
     return accumulator;
   }, new Map<string, number>());
 
@@ -15,9 +15,9 @@ export const calculateTopThreeOccurences = (input: string): number => {
 
   countsArray.sort((a, b) => b[1] - a[1]);
 
-  const valueOne = parseInt(countsArray[0]);
-  const valueTwo = parseInt(countsArray[1]);
-  const valueThree = parseInt(countsArray[2]);
+  const valueOne = parseInt(countsArray[0][0]);
+  const valueTwo = parseInt(countsArray[1][0]);
+  const valueThree = parseInt(countsArray[2][0]);
 
   total = valueOne * valueTwo * valueThree
 
@@ -33,7 +33,7 @@ export const calculateLeastThreeOccurences = (input: string): number => {
     // Initialize entry if needed.
     if (!accumulator.has(value)) accumulator.set(value, 0);
 
-    accumulator.set(value, accumulator.get(value) + 1);
+    accumulator.set(value, (accumulator.get(value) ?? 0) + 1);
     return accumulator;
   }, new Map<string, number>());
 
@@ -41,9 +41,9 @@ export const calculateLeastThreeOccurences = (input: string): number => {
 
   countsArray.sort((a, b) => a[1] - b[1]);
 
-  const valueOne = parseInt(countsArray[0]);
-  const valueTwo = parseInt(countsArray[1]);
-  const valueThree = parseInt(countsArray[2]);
+  const valueOne = parseInt(countsArray[0][0]);
+  const valueTwo = parseInt(countsArray[1][0]);
+  const valueThree = parseInt(countsArray[2][0]);
 
   total = valueOne * valueTwo * valueThree
 
