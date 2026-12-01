@@ -9,7 +9,7 @@ export const calculateTopThreeOccurences = (input: string): number => {
 
     accumulator.set(value, accumulator.get(value) + 1);
     return accumulator;
-  }, new Map());
+  }, new Map<string, number>());
 
   const countsArray = [...counts];
 
@@ -35,7 +35,7 @@ export const calculateLeastThreeOccurences = (input: string): number => {
 
     accumulator.set(value, accumulator.get(value) + 1);
     return accumulator;
-  }, new Map());
+  }, new Map<string, number>());
 
   const countsArray = [...counts];
 
