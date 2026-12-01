@@ -3,7 +3,7 @@
 import styled from "styled-components";
 import { Title } from "@aoc/components";
 import { input } from "./input";
-import { calculateTopThreeOccurences } from "./functions";
+import { calculateTopThreeOccurences, calculateLeastThreeOccurences } from "./functions";
 
 const TwentyTwentySix_Day1 = () => {
   return (
@@ -12,7 +12,7 @@ const TwentyTwentySix_Day1 = () => {
       <Subtitle>Part 1</Subtitle>
       <Answer>{calculateTopThreeOccurences(input)}</Answer>
       <Subtitle>Part 2</Subtitle>
-      <Answer></Answer>
+      <Answer>{calculateLeastThreeOccurences(input)}</Answer>
     </>
   );
 };
