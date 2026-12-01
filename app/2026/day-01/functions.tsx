@@ -1,0 +1,25 @@
+export const calculateTopThreeOccurences = (input: string): number => {
+  let total = 0;
+
+  const lines = input.split("\n");
+
+  const counts = lines.reduce((accumulator, value) => {
+    // Initialize entry if needed.
+    if (!accumulator.has(value)) accumulator.set(value, 0);
+
+    accumulator.set(value, accumulator.get(value) + 1);
+    return accumulator;
+  }, new Map());
+
+  const countsArray = [...counts];
+
+  countsArray.sort((a, b) => b[1] - a[1]);
+
+  const valueOne = parseInt(countsArray[0]);
+  const valueTwo = parseInt(countsArray[1]);
+  const valueThree = parseInt(countsArray[2]);
+
+  total = valueOne * valueTwo * valueThree
+
+  return total;
+}

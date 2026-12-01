@@ -2,15 +2,15 @@
 
 import styled from "styled-components";
 import { Title } from "@aoc/components";
-// import { input } from "./input";
-// import {  } from "./functions";
+import { input } from "./input";
+import { calculateTopThreeOccurences } from "./functions";
 
 const TwentyTwentySix_Day1 = () => {
   return (
     <>
       <Title>2026 - Day 1</Title>
       <Subtitle>Part 1</Subtitle>
-      <Answer></Answer>
+      <Answer>{calculateTopThreeOccurences(input)}</Answer>
       <Subtitle>Part 2</Subtitle>
       <Answer></Answer>
     </>

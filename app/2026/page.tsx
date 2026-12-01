@@ -9,7 +9,7 @@ const TwentyTwentySix = () => {
     <>
       <Title>2026 Advent of Code</Title>
       <Wrapper>
-        <CalendarDoor link="2026/day-01" isStarted={false} status="n/a">
+        <CalendarDoor link="2026/day-01" isStarted={true} status="silver">
           1
         </CalendarDoor>
         <CalendarDoor link="2026/day-02" isStarted={false} status="n/a">
