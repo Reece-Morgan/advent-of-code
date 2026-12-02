@@ -2,17 +2,18 @@
 
 import styled from "styled-components";
 import { Title } from "@aoc/components";
-import { testData, input } from "./input";
-import { calculateTravelDistance } from "./functions";
+import { input } from "./input";
+import { calculateTravelDistance, rearrangeProgramString } from "./functions";
 
 const TwentyTwentySix_Day2 = () => {
+  const optimalProgram = rearrangeProgramString(input);
   return (
     <>
       <Title>2026 - Day 2</Title>
       <Subtitle>Part 1</Subtitle>
       <Answer>{calculateTravelDistance(input)}</Answer>
       <Subtitle>Part 2</Subtitle>
-      <Answer></Answer>
+      <Answer>{calculateTravelDistance(optimalProgram)}</Answer>
     </>
   );
 };

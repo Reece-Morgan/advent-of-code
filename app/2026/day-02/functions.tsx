@@ -19,3 +19,25 @@ export const calculateTravelDistance = (input: string): number => {
 
   return distanceTravelled;
 };
+
+export const rearrangeProgramString = (input: string): string => {
+  const pattern = "roygbv";
+  let rearrangedString = "";
+
+  const optionsArray = [];
+
+  for (let i = 0; i < input.length; i++) {
+    const char = input[i];
+    const index = pattern.indexOf(char) == 0 ? 6 : pattern.indexOf(char);
+
+    optionsArray.push({ char, index });
+
+    optionsArray.sort((a, b) => b.index - a.index);
+  }
+
+  for (let i = 0; i < optionsArray.length; i++) {
+    rearrangedString += optionsArray[i].char;
+  }
+
+  return rearrangedString;
+};

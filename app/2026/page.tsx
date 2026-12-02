@@ -12,7 +12,7 @@ const TwentyTwentySix = () => {
         <CalendarDoor link="2026/day-01" isStarted={true} status="gold">
           1
         </CalendarDoor>
-        <CalendarDoor link="2026/day-02" isStarted={true} status="silver">
+        <CalendarDoor link="2026/day-02" isStarted={true} status="gold">
           2
         </CalendarDoor>
         <CalendarDoor link="2026/day-03" isStarted={false} status="n/a">
