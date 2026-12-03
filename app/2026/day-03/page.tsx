@@ -3,7 +3,7 @@
 import styled from "styled-components";
 import { Title } from "@aoc/components";
 import { input } from "./input";
-import { countSquares } from "./functions";
+import { countSquares, countRotatedSquares } from "./functions";
 
 const TwentyTwentySix_Day3 = () => {
   return (
@@ -12,7 +12,7 @@ const TwentyTwentySix_Day3 = () => {
       <Subtitle>Part 1</Subtitle>
       <Answer>{countSquares(input)}</Answer>
       <Subtitle>Part 2</Subtitle>
-      <Answer></Answer>
+      <Answer>{countRotatedSquares(input)}</Answer>
     </>
   );
 };
