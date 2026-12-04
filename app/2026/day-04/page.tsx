@@ -2,17 +2,17 @@
 
 import styled from "styled-components";
 import { Title } from "@aoc/components";
-import { testData, input } from "./input";
-// import {  } from "./functions";
+import { input } from "./input";
+import { calculateNumberOfInstructions, calculateNumberOfInstructionsNoWhitespace } from "./functions";
 
 const TwentyTwentySix_Day4 = () => {
   return (
     <>
       <Title>2026 - Day 4</Title>
       <Subtitle>Part 1</Subtitle>
-      <Answer>incomplete</Answer>
+      <Answer>{calculateNumberOfInstructions(input)}</Answer>
       <Subtitle>Part 2</Subtitle>
-      <Answer>incomplete</Answer>
+      <Answer>{calculateNumberOfInstructionsNoWhitespace(input)}</Answer>
     </>
   );
 };
