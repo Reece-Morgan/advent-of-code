@@ -72,3 +72,39 @@ export const sumReachableNumbers = (input: string, maxPresses = 3): string => {
   // Returned as a string so a huge answer displays exactly on the page.
   return total.toString();
 };
+
+export const sumAllReachableNumbers = (input: string): number => {
+  // The screen shows at most four digits, so 9999 is the biggest value.
+  const MAX_VALUE = BigInt(9999);
+
+  const buttons = [...input.matchAll(/\[([^\]]+)\]/g)].map((match) =>
+    parseButton(match[1].trim())
+  );
+
+  // There are only 10,000 possible screen values, so keep pressing buttons
+  // from every newly reached number until no button gives anything new.
+  const reached = new Set<bigint>([ZERO]);
+  const toVisit: bigint[] = [ZERO];
+
+  while (toVisit.length > 0) {
+    const value = toVisit.pop() as bigint;
+
+    for (const button of buttons) {
+      const result = button(value);
+
+      // A press that would go past four digits does nothing, so it can't lead anywhere new.
+      if (result > MAX_VALUE || reached.has(result)) continue;
+
+      reached.add(result);
+      toVisit.push(result);
+    }
+  }
+
+  // At most 10,000 values of up to 9999, so the total fits in a normal number.
+  let total = 0;
+  for (const value of reached) {
+    total += Number(value);
+  }
+
+  return total;
+};

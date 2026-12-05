@@ -2,8 +2,8 @@
 
 import styled from "styled-components";
 import { Title } from "@aoc/components";
-import { testData, input } from "./input";
-import { sumReachableNumbers } from "./functions";
+import { input } from "./input";
+import { sumReachableNumbers, sumAllReachableNumbers } from "./functions";
 
 const TwentyTwentySix_Day5 = () => {
   return (
@@ -12,7 +12,7 @@ const TwentyTwentySix_Day5 = () => {
       <Subtitle>Part 1</Subtitle>
       <Answer>{sumReachableNumbers(input)}</Answer>
       <Subtitle>Part 2</Subtitle>
-      <Answer>incomplete</Answer>
+      <Answer>{sumAllReachableNumbers(input)}</Answer>
     </>
   );
 };
